@@ -1,0 +1,148 @@
+{
+  "image": "PHOTO-01.jpg",
+  "truth": {
+    "net": 18.0,
+    "vat": 0.0,
+    "total": 18.0
+  },
+  "rows": [
+    {
+      "variant": "clean",
+      "fields": {
+        "invoice_number": "400774",
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "18.00",
+        "vat_amount": "0.00",
+        "total_amount": "18.00"
+      },
+      "parsed": {
+        "net": 18.0,
+        "vat": 0.0,
+        "total": 18.0
+      },
+      "checks_fired": [
+        "vat_rate: 0.000 != 0.17",
+        "format: invoice_number '400774'"
+      ],
+      "guard_failures": [],
+      "amounts_outcome": "read-right",
+      "seconds": 56.0
+    },
+    {
+      "variant": "scale=0.6",
+      "fields": {
+        "invoice_number": "400774",
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "18.00",
+        "vat_amount": "0.00",
+        "total_amount": "18.00"
+      },
+      "parsed": {
+        "net": 18.0,
+        "vat": 0.0,
+        "total": 18.0
+      },
+      "checks_fired": [
+        "vat_rate: 0.000 != 0.17",
+        "format: invoice_number '400774'"
+      ],
+      "guard_failures": [],
+      "amounts_outcome": "read-right",
+      "seconds": 33.7
+    },
+    {
+      "variant": "scale=0.4",
+      "fields": {
+        "invoice_number": "400774",
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "18.00",
+        "vat_amount": "0.00",
+        "total_amount": "18.00"
+      },
+      "parsed": {
+        "net": 18.0,
+        "vat": 0.0,
+        "total": 18.0
+      },
+      "checks_fired": [
+        "vat_rate: 0.000 != 0.17",
+        "format: invoice_number '400774'"
+      ],
+      "guard_failures": [],
+      "amounts_outcome": "read-right",
+      "seconds": 18.4
+    },
+    {
+      "variant": "scale=0.4+jpeg=20",
+      "fields": {
+        "invoice_number": "400774",
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "18.00",
+        "vat_amount": "0.00",
+        "total_amount": "18.00"
+      },
+      "parsed": {
+        "net": 18.0,
+        "vat": 0.0,
+        "total": 18.0
+      },
+      "checks_fired": [
+        "vat_rate: 0.000 != 0.17",
+        "format: invoice_number '400774'"
+      ],
+      "guard_failures": [],
+      "amounts_outcome": "read-right",
+      "seconds": 15.9
+    },
+    {
+      "variant": "scale=0.4+blur=1.0",
+      "fields": {
+        "invoice_number": "DE 129 521 751",
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "18.00",
+        "vat_amount": "0.00",
+        "total_amount": "18.00"
+      },
+      "parsed": {
+        "net": 18.0,
+        "vat": 0.0,
+        "total": 18.0
+      },
+      "checks_fired": [
+        "vat_rate: 0.000 != 0.17",
+        "format: invoice_number 'DE 129 521 751'"
+      ],
+      "guard_failures": [],
+      "amounts_outcome": "read-right",
+      "seconds": 42.2
+    },
+    {
+      "variant": "scale=0.4+rotate=4",
+      "fields": {
+        "invoice_number": null,
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "18.00",
+        "vat_amount": "0.00",
+        "total_amount": "18.00"
+      },
+      "parsed": {
+        "net": 18.0,
+        "vat": 0.0,
+        "total": 18.0
+      },
+      "checks_fired": [
+        "vat_rate: 0.000 != 0.17",
+        "format: invoice_number None"
+      ],
+      "guard_failures": [],
+      "amounts_outcome": "read-right",
+      "seconds": 44.3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "think=default": {
+  "content": "{\n    \"net_amount\": \"1 280.80\",\n    \"vat_amount\": \"217.74\",\n    \"total_amount\": \"1 498.54\"\n}",
+  "thinking": "Got it, let's look at the invoice to find the net amount, VAT amount, and total amount.\n\nFirst, \"net amount\" \u2013 in the invoice, there's a line that says \"Net amount\" with the value 1 280.80. Wait, the ",
+  "done_reason": "stop",
+  "eval_count": 46,
+  "total_s": 11.9,
+  "guard": "accepted"
+ },
+ "think=False": {
+  "content": "{\n  \"net_amount\": \"1 280.80\",\n  \"vat_amount\": \"217.74\",\n  \"total_amount\": \"1 498.54\"\n}",
+  "thinking": "<think>\nGot it, let's look at the invoice to find the net amount, VAT amount, and total amount.\n\nFirst, \"net amount\" \u2013 in the invoice, there's a line that says \"Net amount\" with the value 1 280.80. Wa",
+  "done_reason": "stop",
+  "eval_count": 46,
+  "total_s": 8.9,
+  "guard": "accepted"
+ }
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "variant": "clean",
+  "may_skip_gate": false,
+  "reason": "2 check(s) fired",
+  "fired": [
+   "vat_rate: 0.000 != 0.17",
+   "format: invoice_number '400774'"
+  ]
+ },
+ {
+  "variant": "scale=0.6",
+  "may_skip_gate": false,
+  "reason": "2 check(s) fired",
+  "fired": [
+   "vat_rate: 0.000 != 0.17",
+   "format: invoice_number '400774'"
+  ]
+ },
+ {
+  "variant": "scale=0.4",
+  "may_skip_gate": false,
+  "reason": "2 check(s) fired",
+  "fired": [
+   "vat_rate: 0.000 != 0.17",
+   "format: invoice_number '400774'"
+  ]
+ },
+ {
+  "variant": "scale=0.4+jpeg=20",
+  "may_skip_gate": false,
+  "reason": "2 check(s) fired",
+  "fired": [
+   "vat_rate: 0.000 != 0.17",
+   "format: invoice_number '400774'"
+  ]
+ },
+ {
+  "variant": "scale=0.4+blur=1.0",
+  "may_skip_gate": false,
+  "reason": "2 check(s) fired",
+  "fired": [
+   "vat_rate: 0.000 != 0.17",
+   "format: invoice_number 'DE 129 521 751'"
+  ]
+ },
+ {
+  "variant": "scale=0.4+rotate=4",
+  "may_skip_gate": false,
+  "reason": "2 check(s) fired",
+  "fired": [
+   "vat_rate: 0.000 != 0.17",
+   "format: invoice_number None"
+  ]
+ }
+]
