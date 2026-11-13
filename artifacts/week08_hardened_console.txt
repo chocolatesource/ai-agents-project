@@ -1,0 +1,14 @@
+fault                       search                fees     verdict
+----------------------------------------------------------------------
+timeout                fallback x3         degraded x3    degraded
+rate_limit             fallback x3         degraded x3    degraded
+server_error           fallback x3         degraded x3    degraded
+malformed              fallback x1         degraded x1    degraded
+empty                        ok x1         degraded x1      failed
+slow                         ok x1               ok x1     correct
+drift                        ok x1         degraded x1    degraded
+flaky                        ok x2               ok x2     correct
+
+  hardened: correct 2, WRONG 0, degraded 5, failed 1  (out of 8)
+  The number that matters is WRONG: an answer that is confidently
+  incorrect is worse than one that admits it is incomplete.

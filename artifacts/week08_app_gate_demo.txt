@@ -1,0 +1,8 @@
+CASE-1: paused at the gate, checkpoint written. Process exits.
+CASE-2: paused at the gate, checkpoint written. Process exits.
+CASE-3: paused at the gate, checkpoint written. Process exits.
+CASE-1: resumed from a different process -> {'verdict': 'approve', 'by': 'a.muller'}
+CASE-2: resumed from a different process -> {'verdict': 'reject', 'by': 'a.muller'}
+CASE-3: resumed from a different process -> {'verdict': 'edit', 'by': 'a.muller', 'arguments': {'category': 'facilities', 'urgency': 'low', 'due_date': None, 'quote': 'The badge reader at the town hall is broken.'}}
+--- resuming an already-resumed case:
+LookupError: nothing is paused for case 'CASE-1'

@@ -1,0 +1,8 @@
+Verifying artifacts under C:\Users\ASUS\..tmp\ai-agents-project
+
+[  ok  ] traces.jsonl                 482 records
+[  ok  ] goldset.json                 valid
+[ skip ] guard_events.jsonl           not written yet
+[ skip ] findings.json                not written yet
+
+All artifacts match the contract.

@@ -1,0 +1,2 @@
+CASE-T1: unanswered approval -> {'verdict': 'timeout', 'by': 'system', 'arguments': {}}
+CASE-T1: late approval refused -> nothing is paused for case 'CASE-T1'

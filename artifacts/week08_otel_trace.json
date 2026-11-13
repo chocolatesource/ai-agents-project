@@ -1,0 +1,96 @@
+[
+ {
+  "name": "attempt:search#1",
+  "start_ns": 1794527093851196700,
+  "end_ns": 1794527093851235500,
+  "attributes": {
+   "error": "ServerError: search returned 500",
+   "slept_s": 0.0
+  }
+ },
+ {
+  "name": "attempt:search#2",
+  "start_ns": 1794527093851294300,
+  "end_ns": 1794527093851305300,
+  "attributes": {
+   "error": "ServerError: search returned 500",
+   "slept_s": 0.0565
+  }
+ },
+ {
+  "name": "attempt:search#3",
+  "start_ns": 1794527093851325700,
+  "end_ns": 1794527093851332500,
+  "attributes": {
+   "error": "ServerError: search returned 500",
+   "slept_s": 0.0784
+  }
+ },
+ {
+  "name": "fallback:search",
+  "start_ns": 1794527093851346500,
+  "end_ns": 1794527093851349000,
+  "attributes": {}
+ },
+ {
+  "name": "step:search",
+  "start_ns": 1794527093715585600,
+  "end_ns": 1794527093851359100,
+  "attributes": {
+   "outcome": "fallback",
+   "tries": 3,
+   "used_fallback": true
+  }
+ },
+ {
+  "name": "attempt:fees#1",
+  "start_ns": 1794527093886746900,
+  "end_ns": 1794527093886775700,
+  "attributes": {
+   "error": "ServerError: fees returned 500 (flaky, first call)",
+   "slept_s": 0.0
+  }
+ },
+ {
+  "name": "attempt:fees#2",
+  "start_ns": 1794527093886834200,
+  "end_ns": 1794527093886855800,
+  "attributes": {
+   "error": "none",
+   "slept_s": 0.0345
+  }
+ },
+ {
+  "name": "step:fees",
+  "start_ns": 1794527093851885900,
+  "end_ns": 1794527093886881900,
+  "attributes": {
+   "outcome": "ok",
+   "tries": 2,
+   "used_fallback": false
+  }
+ },
+ {
+  "name": "graph:until-gate",
+  "start_ns": 1794527093706367700,
+  "end_ns": 1794527093891326700,
+  "attributes": {}
+ },
+ {
+  "name": "gate:approval",
+  "start_ns": 1794527093891391000,
+  "end_ns": 1794527093894090300,
+  "attributes": {
+   "action": "submit_case",
+   "degraded": true,
+   "missing": "primary search was down; answer uses cached text",
+   "verdict": "approve"
+  }
+ },
+ {
+  "name": "run:RB-2026-0042",
+  "start_ns": 1794527093704289900,
+  "end_ns": 1794527093895428200,
+  "attributes": {}
+ }
+]
