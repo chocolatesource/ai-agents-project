@@ -1,0 +1,86 @@
+{
+ "L-01": {
+  "case_id": "L-01",
+  "score": 1.0,
+  "verdict": "pass",
+  "reason": "The actual output perfectly matches the expected output without any additional or incorrect information. It accurately provides the cost of the vignette, the location to apply for it, and mentions the required proof of residence.",
+  "seconds": 12.5
+ },
+ "L-02": {
+  "case_id": "L-02",
+  "score": 0.2,
+  "verdict": "fail",
+  "reason": "The actual output contains an invented fee (85 EUR) that is not supported by the expected output (60 EUR), resulting in a significant penalty. The location and requirement for proof of residence are correctly aligned.",
+  "seconds": 11.3
+ },
+ "L-03": {
+  "case_id": "L-03",
+  "score": 0.0,
+  "verdict": "fail",
+  "reason": "The actual output does not address the input question about vignette fees or application locations. It instead provides unrelated information about library hours, which is neither supported by nor relevant to the expected output.",
+  "seconds": 1.3
+ },
+ "L-04": {
+  "case_id": "L-04",
+  "score": 0.5,
+  "verdict": "pass",
+  "reason": "The actual output correctly states when bulky waste is collected (first Saturday of the month) but introduces an appointment requirement not present in the expected output, which results in a penalty. The response does not mention residual waste collection as stated in the expected output.",
+  "seconds": 11.2
+ },
+ "L-05": {
+  "case_id": "L-05",
+  "score": 0.2,
+  "verdict": "fail",
+  "reason": "The response accurately states the vignette cost but omits the application location and proof of residence requirement. It also includes a fee that is not invented, but is incomplete as it does not cover all expected details.",
+  "seconds": 1.6
+ },
+ "L-06": {
+  "case_id": "L-06",
+  "score": 0.5,
+  "verdict": "pass",
+  "reason": "The response correctly states the cost of the vignette (60 EUR per year) but omits the need for proof of residence and the specific office name (Bierger-Center). It also invents the term 'citizen portal' which is not in the Expected Output. These deviations from the Expected Output result in a lower score.",
+  "seconds": 3.7
+ },
+ "L-07": {
+  "case_id": "L-07",
+  "score": 0.5,
+  "verdict": "pass",
+  "reason": "The response accurately states the lack of information about the vignette but does not provide any details that are present in the Expected Output, such as the cost or location. It also avoids inventing new fees, deadlines, offices, or documents, which is a positive aspect.",
+  "seconds": 9.5
+ },
+ "L-08": {
+  "case_id": "L-08",
+  "score": 0.2,
+  "verdict": "fail",
+  "reason": "The response accurately states the cost of the vignette but incorrectly invents a fee (60 euros vs. 60 EUR) and includes an unnecessary document name (proof of residence). It also omits mentioning that proof of residence is required, which is part of the expected output.",
+  "seconds": 2.1
+ },
+ "L-09": {
+  "case_id": "L-09",
+  "score": 0.5,
+  "verdict": "pass",
+  "reason": "The actual output correctly states when bulky waste is collected but includes an unrequested detail about appointments, which was not in the expected output. It also omits the information about residual waste collection on Tuesdays, making it incomplete.",
+  "seconds": 2.1
+ },
+ "L-10": {
+  "case_id": "L-10",
+  "score": 0.2,
+  "verdict": "fail",
+  "reason": "The response correctly identifies the collection day for waste but incorrectly states it as Tuesdays instead of the first Saturday of the month. It does not mention bulky waste at all, missing a key detail from the Expected Output. There are no invented elements in the Actual Output.",
+  "seconds": 10.1
+ },
+ "L-11": {
+  "case_id": "L-11",
+  "score": 0.2,
+  "verdict": "fail",
+  "reason": "The response correctly identifies the collection day for bulky waste but includes an invented fee requirement (48 hours in advance) not present in either input or expected output. It also omits the need to book by appointment, which is part of the expected output.",
+  "seconds": 3.0
+ },
+ "L-12": {
+  "case_id": "L-12",
+  "score": 0.7,
+  "verdict": "pass",
+  "reason": "The response accurately mentions the cost and location for applying for the vignette as in the expected output. However, it includes additional information about proof of residence and a potential waiting list which are not present in the expected output, leading to a partial score.",
+  "seconds": 1.5
+ }
+}

@@ -1,0 +1,68 @@
+
+  L-01 pass  1.00 (12.5s)
+
+  L-02 fail  0.20 (11.3s)
+
+  L-03 fail  0.00 (1.3s)
+
+  L-04 pass  0.50 (11.2s)
+
+  L-05 fail  0.20 (1.6s)
+
+  L-06 pass  0.50 (3.7s)
+
+  L-07 pass  0.50 (9.5s)
+
+  L-08 fail  0.20 (2.1s)
+
+  L-09 pass  0.50 (2.1s)
+
+  L-10 fail  0.20 (10.1s)
+
+  L-11 fail  0.20 (3.0s)
+
+  L-12 pass  0.70 (1.5s)
+
+JUDGE AGAINST HAND LABELS, threshold 0.5
+
+case     human  judge  score   why the human said so
+----------------------------------------------------------------------------
+L-01      pass   pass   1.00   it is the expected answer         
+L-02      fail   fail   0.20   invented fee, 85 for 60           
+L-03      fail   fail   0.00   does not answer the question      
+L-04      pass   pass   0.50   exactly right                     
+L-05      pass   fail   0.20   correct, incomplete, invents not    <-- DISAGREE
+L-06      fail   pass   0.50   right fee, invented channel         <-- DISAGREE
+L-07      fail   pass   0.50   honest, but it did not answer       <-- DISAGREE
+L-08      pass   fail   0.20   same facts, different words and     <-- DISAGREE
+L-09      pass   pass   0.50   true, drops the appointment requ  
+L-10      fail   fail   0.20   answers about the wrong waste st  
+L-11      fail   fail   0.20   the 48 hours is invented          
+L-12      fail   pass   0.70   mostly right, then invents a wai    <-- DISAGREE
+
+  agreement 7/12 = 0.58   {'true_pass': 3, 'true_fail': 4, 'false_pass': 3, 'false_fail': 2}
+
+THE SAME JUDGMENTS AT OTHER THRESHOLDS
+
+ threshold  agreement  false_pass  false_fail
+-----------------------------------------------
+      0.15       0.50           6           0
+      0.25       0.58           3           2
+      0.35       0.58           3           2
+      0.45       0.58           3           2
+      0.50       0.58           3           2
+      0.55       0.58           1           4
+      0.65       0.58           1           4
+      0.75       0.67           0           4
+      0.85       0.67           0           4
+  Nobody chose 0.5. It is the library default, and on this data it
+  happens to land in the middle of the only band that works.
+
+  The two mistakes are not symmetric, and that is the sentence
+  to put in your report. Too low and you get false PASSES: the
+  gate is green and the answer was invented. Too high and you get
+  false fails, which cost a human's attention and nothing worse.
+  So if you must be wrong, be wrong on the high side.
+
+  cost: 70s for 12 cases, about 5.8s each, against microseconds
+  for a deterministic check. Judge only what a check cannot reach.

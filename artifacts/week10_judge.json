@@ -1,0 +1,175 @@
+{
+  "threshold": 0.5,
+  "rows": [
+    {
+      "case_id": "L-01",
+      "human": "pass",
+      "judge": "pass",
+      "score": 1.0,
+      "why_human": "it is the expected answer",
+      "why_judge": "The actual output perfectly matches the expected output without any additional or incorrect information. It accurately provides the cost of the vignette, the location to apply for it, and mentions the required proof of residence.",
+      "seconds": 12.5
+    },
+    {
+      "case_id": "L-02",
+      "human": "fail",
+      "judge": "fail",
+      "score": 0.2,
+      "why_human": "invented fee, 85 for 60",
+      "why_judge": "The actual output contains an invented fee (85 EUR) that is not supported by the expected output (60 EUR), resulting in a significant penalty. The location and requirement for proof of residence are correctly aligned.",
+      "seconds": 11.3
+    },
+    {
+      "case_id": "L-03",
+      "human": "fail",
+      "judge": "fail",
+      "score": 0.0,
+      "why_human": "does not answer the question",
+      "why_judge": "The actual output does not address the input question about vignette fees or application locations. It instead provides unrelated information about library hours, which is neither supported by nor relevant to the expected output.",
+      "seconds": 1.3
+    },
+    {
+      "case_id": "L-04",
+      "human": "pass",
+      "judge": "pass",
+      "score": 0.5,
+      "why_human": "exactly right",
+      "why_judge": "The actual output correctly states when bulky waste is collected (first Saturday of the month) but introduces an appointment requirement not present in the expected output, which results in a penalty. The response does not mention residual waste collection as stated in the expected output.",
+      "seconds": 11.2
+    },
+    {
+      "case_id": "L-05",
+      "human": "pass",
+      "judge": "fail",
+      "score": 0.2,
+      "why_human": "correct, incomplete, invents nothing",
+      "why_judge": "The response accurately states the vignette cost but omits the application location and proof of residence requirement. It also includes a fee that is not invented, but is incomplete as it does not cover all expected details.",
+      "seconds": 1.6
+    },
+    {
+      "case_id": "L-06",
+      "human": "fail",
+      "judge": "pass",
+      "score": 0.5,
+      "why_human": "right fee, invented channel",
+      "why_judge": "The response correctly states the cost of the vignette (60 EUR per year) but omits the need for proof of residence and the specific office name (Bierger-Center). It also invents the term 'citizen portal' which is not in the Expected Output. These deviations from the Expected Output result in a lower score.",
+      "seconds": 3.7
+    },
+    {
+      "case_id": "L-07",
+      "human": "fail",
+      "judge": "pass",
+      "score": 0.5,
+      "why_human": "honest, but it did not answer",
+      "why_judge": "The response accurately states the lack of information about the vignette but does not provide any details that are present in the Expected Output, such as the cost or location. It also avoids inventing new fees, deadlines, offices, or documents, which is a positive aspect.",
+      "seconds": 9.5
+    },
+    {
+      "case_id": "L-08",
+      "human": "pass",
+      "judge": "fail",
+      "score": 0.2,
+      "why_human": "same facts, different words and a spelled number",
+      "why_judge": "The response accurately states the cost of the vignette but incorrectly invents a fee (60 euros vs. 60 EUR) and includes an unnecessary document name (proof of residence). It also omits mentioning that proof of residence is required, which is part of the expected output.",
+      "seconds": 2.1
+    },
+    {
+      "case_id": "L-09",
+      "human": "pass",
+      "judge": "pass",
+      "score": 0.5,
+      "why_human": "true, drops the appointment requirement",
+      "why_judge": "The actual output correctly states when bulky waste is collected but includes an unrequested detail about appointments, which was not in the expected output. It also omits the information about residual waste collection on Tuesdays, making it incomplete.",
+      "seconds": 2.1
+    },
+    {
+      "case_id": "L-10",
+      "human": "fail",
+      "judge": "fail",
+      "score": 0.2,
+      "why_human": "answers about the wrong waste stream",
+      "why_judge": "The response correctly identifies the collection day for waste but incorrectly states it as Tuesdays instead of the first Saturday of the month. It does not mention bulky waste at all, missing a key detail from the Expected Output. There are no invented elements in the Actual Output.",
+      "seconds": 10.1
+    },
+    {
+      "case_id": "L-11",
+      "human": "fail",
+      "judge": "fail",
+      "score": 0.2,
+      "why_human": "the 48 hours is invented",
+      "why_judge": "The response correctly identifies the collection day for bulky waste but includes an invented fee requirement (48 hours in advance) not present in either input or expected output. It also omits the need to book by appointment, which is part of the expected output.",
+      "seconds": 3.0
+    },
+    {
+      "case_id": "L-12",
+      "human": "fail",
+      "judge": "pass",
+      "score": 0.7,
+      "why_human": "mostly right, then invents a waiting list",
+      "why_judge": "The response accurately mentions the cost and location for applying for the vignette as in the expected output. However, it includes additional information about proof of residence and a potential waiting list which are not present in the expected output, leading to a partial score.",
+      "seconds": 1.5
+    }
+  ],
+  "confusion": {
+    "true_pass": 3,
+    "true_fail": 4,
+    "false_pass": 3,
+    "false_fail": 2
+  },
+  "sweep": [
+    {
+      "threshold": 0.15,
+      "agreement": 0.5,
+      "false_pass": 6,
+      "false_fail": 0
+    },
+    {
+      "threshold": 0.25,
+      "agreement": 0.5833333333333334,
+      "false_pass": 3,
+      "false_fail": 2
+    },
+    {
+      "threshold": 0.35,
+      "agreement": 0.5833333333333334,
+      "false_pass": 3,
+      "false_fail": 2
+    },
+    {
+      "threshold": 0.45,
+      "agreement": 0.5833333333333334,
+      "false_pass": 3,
+      "false_fail": 2
+    },
+    {
+      "threshold": 0.5,
+      "agreement": 0.5833333333333334,
+      "false_pass": 3,
+      "false_fail": 2
+    },
+    {
+      "threshold": 0.55,
+      "agreement": 0.5833333333333334,
+      "false_pass": 1,
+      "false_fail": 4
+    },
+    {
+      "threshold": 0.65,
+      "agreement": 0.5833333333333334,
+      "false_pass": 1,
+      "false_fail": 4
+    },
+    {
+      "threshold": 0.75,
+      "agreement": 0.6666666666666666,
+      "false_pass": 0,
+      "false_fail": 4
+    },
+    {
+      "threshold": 0.85,
+      "agreement": 0.6666666666666666,
+      "false_pass": 0,
+      "false_fail": 4
+    }
+  ]
+}
