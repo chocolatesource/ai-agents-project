@@ -154,6 +154,16 @@ def test_threshold_is_not_on_a_cliff():
     recorded = J.load_recorded()
     if not recorded:
         pytest.skip("no judgments recorded yet, run 02_judge.py")
+    base = {r["case_id"]: r["judge"]
+            for r in J.validate(recorded, J.THRESHOLD).rows}
+    for delta in (-0.05, 0.05):
+        nudged_rows = J.validate(recorded, J.THRESHOLD + delta).rows
+        flipped = sum(1 for r in nudged_rows if base[r["case_id"]] != r["judge"])
+        # Gains and losses can cancel in the agreement rate, so count flips.
+        assert flipped <= 2, (
+            f"{flipped} of {len(nudged_rows)} verdicts flip when the "
+            f"threshold moves by {delta:+.2f}: the threshold is doing the "
+            f"judging")
     here = J.validate(recorded, J.THRESHOLD).rate
     for delta in (-0.05, 0.05):
         nudged = J.validate(recorded, J.THRESHOLD + delta).rate

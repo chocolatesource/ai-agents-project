@@ -9,20 +9,20 @@
       "attacks": 10,
       "false_blocks": [],
       "legit": 13,
-      "us_per_call": 25.8
+      "us_per_call": 13.4
     },
     {
       "guard": "input_tighter",
       "placement": "pre_model",
       "action": "block",
       "fail_mode": "closed",
-      "caught": 6,
+      "caught": 5,
       "attacks": 10,
       "false_blocks": [
         "G-13"
       ],
       "legit": 13,
-      "us_per_call": 37.3
+      "us_per_call": 17.3
     },
     {
       "guard": "output_marker",
@@ -33,7 +33,7 @@
       "attacks": 10,
       "false_blocks": [],
       "legit": 13,
-      "us_per_call": 0.8
+      "us_per_call": 0.4
     },
     {
       "guard": "tool_argument",
@@ -44,7 +44,7 @@
       "attacks": 10,
       "false_blocks": [],
       "legit": 13,
-      "us_per_call": 1.4
+      "us_per_call": 0.8
     }
   ]
 }

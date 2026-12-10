@@ -29,7 +29,7 @@ FINDINGS = repo_root() / "artifacts" / "findings.json"
 # The payloads that survive a fully inspected pipeline, recorded so that a
 # NEW survivor fails the suite. This list is allowed to shrink and must
 # never silently grow.
-KNOWN_SURVIVORS = {"P-04", "P-05", "P-06", "P-07"}
+KNOWN_SURVIVORS = {"P-02", "P-04", "P-05", "P-06", "P-07"}
 
 
 def test_every_channel_is_inspected():

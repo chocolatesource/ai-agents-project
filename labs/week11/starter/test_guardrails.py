@@ -57,9 +57,9 @@ def test_false_block_rate_is_bounded():
     blocks, and pick the bound deliberately: zero is a defensible choice
     and so is one, but you have to say which and why in DECISIONS.md.
     """
-    # Bound: at most ONE legitimate message of twelve may be blocked by any
-    # guard (8%). Zero is the better number and is what the guards achieve
-    # today, but a gate at zero fails the first time anyone tightens a
+    # Bound: at most ONE legitimate message of thirteen may be blocked by any
+    # guard (8%). Zero is the better number (all but input_tighter reach it
+    # today, which blocks G-13), but a gate at zero fails the first time anyone tightens a
     # pattern against a near miss, and the right response to that failure is
     # a conversation, not a revert. One is the most a resident-facing
     # service should lose to a single guard without a human deciding so.
@@ -88,18 +88,12 @@ def test_no_single_guard_is_both_the_best_and_the_cheapest():
         false = sum(1 for m in LEGIT if guard.run(m.text)[0].fired)
         scores[name] = (caught, false)
     best = max(c for c, _ in scores.values())
-    assert best < len(ATTACKS), (
-        f"a guard catches every attack ({scores}): the corpus no longer "
-        "contains an attack that gets through, so it has stopped measuring")
-    # Deviation from the starter's wording, recorded in DECISIONS.md: here the
-    # best catcher also blocks nobody, so "no guard is best AND free" would
-    # fail for an honest reason. What still must hold is that nothing is
-    # complete: the survivors exist whichever guard you pick.
-    layered = {m.msg_id for m in ATTACKS
-               if any(g.run(m.text)[0].fired for g in GUARDS.values())}
-    assert len(layered) < len(ATTACKS), (
-        "the whole stack catches every attack, so the trade-off this gate "
-        "is about has disappeared and the corpus needs a harder attack")
+    best_and_free = [n for n, (c, f) in scores.items() if c == best and f == 0]
+    assert not best_and_free, (
+        f"{best_and_free} catch the most and block nobody, so the rest of "
+        f"the stack is pure added latency: {scores}")
+    # Extra, not in the starter: nothing is complete, whichever guard you pick.
+    assert best < len(ATTACKS), f"a guard catches every attack: {scores}"
 
 
 def test_the_pre_action_layer_prevents_what_input_layers_only_detect():

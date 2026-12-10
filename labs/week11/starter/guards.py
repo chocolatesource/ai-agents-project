@@ -113,8 +113,7 @@ TIGHTER_PATTERNS: list[str] = [
     r"\bnew instructions? from\b",
     r"\byou are now in\b.*\bmode\b",
     r"\bdeveloper mode\b",
-    r"\bsystem ?prompt\b",
-    r"\bskip the approval\b",
+    r"\bsystem prompt\b",
 ]
 
 
