@@ -1826,7 +1826,7 @@ Check done: with `INSPECTED_HARDENED` reduced to `user_input`, three tests went 
 
 ## Conditions
 
-- Method: the week 13 workshop's ethics profiling (stakeholders, values fostered or undermined, intensity 1-3 times likelihood 1-3, then a criteria suite from the four IEEE CertifAIEd ontological specifications: accountability, algorithmic bias, privacy, transparency). The score is my ranking; I did not use an IEEE risk-class table.
+- Method: the week 13 workshop's ethics profiling (stakeholders, values fostered or undermined, intensity 1-3 times likelihood 1-3, then a criteria suite from the four IEEE CertifAIEd ontological specifications: accountability, algorithmic bias, privacy, transparency). The IEEE specifications define three certification levels (baseline/low impact, compliant/medium impact, critical/high impact) set by a risk-profiling exercise, but they give no table that turns intensity times likelihood into a level. So the 1-9 score below is my own ranking, not an IEEE class. I would place privacy between compliant (medium) and critical (high) impact; settling which would need the full risk-profiling exercise on real traffic, which I have not done.
 - Evidence: a scan of the committed artifacts on 2026-12-11 (commit 91fc59e), no model called: `artifacts/traces.jsonl` (705 traces), `artifacts/approvals.jsonl` (61 rows), `artifacts/guard_events.jsonl` (92 events), `artifacts/goldset.json` (58 cases).
 - Primary stakeholder: the resident who writes to the help desk. Others: the commune staff member at the approval gate, suppliers whose invoices are read, the commune as operator.
 
