@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 *.egg-info/
+# Runtime state and scratch logs, not evidence
+artifacts/*.sqlite
+artifacts/logs/traces_before_week10.jsonl
+artifacts/logs/week10_pip.txt

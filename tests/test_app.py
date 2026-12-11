@@ -43,6 +43,19 @@ def repo(tmp_path, monkeypatch):
     return tmp_path
 
 
+
+def _ollama_up() -> bool:
+    import urllib.request
+    try:
+        urllib.request.urlopen("http://localhost:11434/api/tags", timeout=2)
+        return True
+    except Exception:
+        return False
+
+
+NEEDS_MODEL = pytest.mark.skipif(not _ollama_up(),
+                                 reason="the built stages call a local model; Ollama is not running")
+
 # --------------------------------------------------------------------------
 # Every module imports, and every stub is marked
 # --------------------------------------------------------------------------
@@ -52,6 +65,7 @@ def test_the_module_imports_without_a_model(name):
     importlib.import_module(f"app.{name}")
 
 
+@pytest.mark.skip(reason="skeleton-era test: asserts this stage is still a stub; every stage is built since week 9 (python -m app.run --stages)")
 def test_every_stage_starts_as_a_stub():
     from app.pipeline import status
     stages = status()
@@ -73,6 +87,7 @@ def test_no_stub_reaches_into_a_solution_folder():
 # One request, all stubs
 # --------------------------------------------------------------------------
 
+@pytest.mark.skip(reason="skeleton-era test: asserts this stage is still a stub; every stage is built since week 9 (python -m app.run --stages)")
 def test_an_all_stub_request_writes_one_valid_trace(repo, capsys):
     from app.run import main
     assert main(["My heating has been broken for three weeks."]) == 0
@@ -93,6 +108,7 @@ def test_an_all_stub_request_writes_one_valid_trace(repo, capsys):
     assert verify_main(repo) == 0
 
 
+@pytest.mark.skip(reason="skeleton-era test: asserts this stage is still a stub; every stage is built since week 9 (python -m app.run --stages)")
 def test_a_forced_route_reaches_the_extractor_and_says_it_was_forced(repo):
     """How week 2 is exercised before week 3 has built a router."""
     from app.run import main
@@ -104,6 +120,7 @@ def test_a_forced_route_reaches_the_extractor_and_says_it_was_forced(repo):
     assert t.outcome == "refused"
 
 
+@pytest.mark.skip(reason="skeleton-era test: asserts this stage is still a stub; every stage is built since week 9 (python -m app.run --stages)")
 def test_an_image_request_is_refused_by_the_stub_vision_step(repo):
     from app.pipeline import handle
     t = handle("Post this invoice.", image="INV-001.png")
@@ -146,6 +163,7 @@ def _goldset(repo: Path) -> Path:
     return path
 
 
+@NEEDS_MODEL
 def test_a_batch_runs_every_case_twice_with_nobody_present(repo, capsys):
     from app.run import main
     assert main(["--batch", "--goldset", str(_goldset(repo)),

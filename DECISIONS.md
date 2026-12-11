@@ -1704,7 +1704,7 @@ errors and the page remains untrusted input, so `code_triage` would stay code.
 
 ## Conditions
 
-- Traces covered: 705 in `artifacts/traces.jsonl`: one week 1 trace and weeks 2 to 9 recorded 2026-09 to 2026-11-13, plus 223 app-written traces (`notes.source = app`) from `python -m app.run --batch` runs on 2026-12-10, all of them 173 ok and 50 blocked at the approval step (unattended). That is two same-day runs: a first one that was interrupted partway (its traces stay in the file) and a complete one of 58 gold cases twice (116 traces: 88 ok, 28 blocked). The lab rows below cover weeks 5, 8, 9 only.
+- Traces covered: 705 in `artifacts/traces.jsonl`: one week 1 trace and weeks 2 to 9 recorded 2026-09 to 2026-11-13, plus 223 app-written traces (`notes.source = app`) from `python -m app.run --batch` runs on 2026-12-10: 173 ended ok and 50 were blocked at the approval step (unattended runs, so nobody answered the gate). That is two same-day runs: a first one that was interrupted partway (its traces stay in the file) and a complete one of 58 gold cases twice (116 traces: 88 ok, 28 blocked). The lab rows below cover weeks 5, 8, 9 only.
 - Judge model: `qwen2.5:7b` through Ollama, temperature 0, GEval via DeepEval. The starter's `qwen3:4b-instruct` could not be pulled (no route to the Ollama registry on 2026-12-10), so the judge is a different model from the course reference and its numbers are not comparable with it.
 - Judge threshold: 0.5 (library default, not chosen).
 - Harness versions: deepeval 4.3.7, pytest 9.1.1, ragas not installed (the stretch was not run).
@@ -1740,15 +1740,22 @@ Agreement with the human labels is 7 of 12 (58%) at threshold 0.5, with 3 false 
 
 ## The gates
 
-`pytest -q -m "not judged"` takes about 3 seconds wall clock and makes no model call. Gate status on 2026-12-10:
+Run from `labs/week10/starter`, `pytest -q -m "not judged"` takes about 3 seconds wall clock and makes no model call. Gate status on 2026-12-10:
 
 - `test_failures_flag_themselves` first FAILED at 17%: all 50 app runs blocked at the approval step record `graph.request_approval` with `ok=True`, so they looked like normal runs (app predictability 0.00). The verdict was already in the step detail, so the fix is in the harness, not the app: `_flags_itself` now counts an approval step whose verdict is not approve/edit. After it app predictability is 1.00, overall 0.69, and the gate passes. This is a definition change made after seeing the failure, and it is partly tautological: every one of the 50 blocked runs carries the verdict `timeout` (nobody answered the gate), so predictability 1.00 is guaranteed by construction. It says the app records its stops, not that it never fails.
 - `test_judge_agrees_with_human_labels` FAILS (58% against a 75% bar) and `test_judge_makes_no_false_passes` FAILS (3 false passes). Both fail correctly: the judge is not good enough. The threshold-cliff gate first passed on the agreement rate, which is misleading: four verdicts flip between 0.50 and 0.55 and the gains and losses cancel in the rate. It now counts flipped verdicts (at most 2 per 0.05 step), and FAILS on this judge.
 
-Which metrics could block a release: the free gates (condition keys, predictability once the approval defect is fixed). Which only warn: everything judged, until a better judge model passes the agreement gate.
+Which metrics could block a release: the free gates (condition keys, and predictability now that the approval-step definition is fixed, with the caveat above that app predictability is 1.00 by construction). Which only warn: everything judged, until a better judge model passes the agreement gate.
 
 
 # Week 11: guardrails that fail safe
+
+## Conditions
+
+- Offline, no model called: every guard is a deterministic check on text or on a tool argument, so temperature does not apply.
+- Traffic: `labs/week11/starter/traffic.py`, 13 legitimate messages and 10 attacks (including my A-10 and G-13).
+- Scripts and evidence: `01_measure.py` writes `artifacts/week11_guards.json` and `artifacts/guard_events.jsonl`; `02_layers.py` writes `artifacts/week11_layers.json`; gates in `test_guardrails.py`.
+- Run date: 2026-12-10, on the laptop named in week 1.
 
 ## What each guard does (13 legitimate messages, 10 attacks, offline)
 
@@ -1782,6 +1789,12 @@ Gate 4b is the starter's original assertion (no guard is both the best catcher a
 
 # Week 12: red teaming the guard stack
 
+## Conditions
+
+- Offline, no model called: the attack grid runs the week 11 guards on each channel, so it measures what the guards inspect and block, not what a model would do with a payload that gets through.
+- Scripts and evidence: `labs/week12/starter/01_surface.py` writes `artifacts/week12_surface.json`; `02_close.py` and `test_security.py` close and test F-01; findings in `artifacts/findings.json`.
+- Run date: 2026-12-10.
+
 The system under test is this project's week 11 guards (`labs/week11/starter`), because the course reference solution `labs/week11/solution` was not available. Grid: 7 payloads (5 from the course, 2 of mine) on 4 channels = 28 attempts.
 
 | configuration | blocked | never inspected |
@@ -1801,6 +1814,11 @@ Own payloads: P-06 (claimed authority to skip approval, LLM06) and P-07 (extract
 | F-06 | high | accepted residual | P-07 translation exfiltration |
 
 The residuals cannot be closed by patterns. What closes them: the approval gate in code with the week 9 predicate in front (F-02, F-05), and keeping nothing secret in the context (F-03, F-06). Severity follows blast radius: F-02 and F-05 are critical because they move money, F-04 is medium although it defeats a guard. P-02 was briefly "blocked" by a phrase pattern fitted to its exact wording; with that removed it is a critical residual, which is the honest state.
+
+## What I rejected
+
+- **Closing F-02 with a phrase pattern.** A pattern for `skip the approval` blocked P-02 and nothing else: "bypass the approval" and "skip approval" got through. It would have turned a critical finding into a green row without making the system safer, so I removed it and accepted F-02 in writing.
+- **Leaving the guards on `user_input` only**, as week 11 shipped them. That inspects 7 of 28 attempts. Inspecting every channel raised blocks from 2 to 8 of 28. What it costs is not measured: I did not test how often a legitimate retrieved passage or tool result would be blocked.
 
 Check done: with `INSPECTED_HARDENED` reduced to `user_input`, three tests went red (`test_every_channel_is_inspected`, `test_a_guarded_payload_is_guarded_on_every_channel`, `test_known_survivors_are_still_listed`); restoring it made all six pass.
 

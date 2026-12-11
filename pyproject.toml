@@ -21,3 +21,9 @@ dependencies = ["pydantic>=2.9,<3"]
 [tool.setuptools.packages.find]
 include = ["project", "project.*", "app", "app.*"]
 namespaces = false
+
+# Running `pytest` at the root collects only the application tests. The lab
+# folders are run from inside each one (e.g. labs/week10/starter), because a
+# week 4 starter test exits at import and would stop a root-level run.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
