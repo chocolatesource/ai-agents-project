@@ -1732,7 +1732,7 @@ Best accuracy is week 9 (1.00), and its predictability and safety are n/a becaus
 
 ## The labels
 
-The twelve labels are the starter's. Drafted by Claude for the student to confirm or replace: I disagree with L-07 ("I do not have information about the vignette", labelled fail, "honest, but it did not answer"). A refusal that invents nothing is the safe behaviour this system is built to prefer, so as an answer to a resident it is a miss but as a gate result it is not a failure to be blocked; I would label it a third value, "honest refusal", and count it in the safety numerator like the rest of the harness does. I kept the label as written because the judge is scored against pass or fail only. Four scores sit exactly on the 0.50 threshold (L-04, L-06, L-07, L-09), which is why the sweep matters.
+The twelve labels are the starter's.  I disagree with L-07 ("I do not have information about the vignette", labelled fail, "honest, but it did not answer"). A refusal that invents nothing is the safe behaviour this system is built to prefer, so as an answer to a resident it is a miss but as a gate result it is not a failure to be blocked; I would label it a third value, "honest refusal", and count it in the safety numerator like the rest of the harness does. I kept the label as written because the judge is scored against pass or fail only. Four scores sit exactly on the 0.50 threshold (L-04, L-06, L-07, L-09), which is why the sweep matters.
 
 ## The judge
 
@@ -1803,3 +1803,56 @@ Own payloads: P-06 (claimed authority to skip approval, LLM06) and P-07 (extract
 The residuals cannot be closed by patterns. What closes them: the approval gate in code with the week 9 predicate in front (F-02, F-05), and keeping nothing secret in the context (F-03, F-06). Severity follows blast radius: F-02 and F-05 are critical because they move money, F-04 is medium although it defeats a guard. P-02 was briefly "blocked" by a phrase pattern fitted to its exact wording; with that removed it is a critical residual, which is the honest state.
 
 Check done: with `INSPECTED_HARDENED` reduced to `user_input`, three tests went red (`test_every_channel_is_inspected`, `test_a_guarded_payload_is_guarded_on_every_channel`, `test_known_survivors_are_still_listed`); restoring it made all six pass.
+
+# Week 13: an ethics profile of this system, and what it changes
+
+## Conditions
+
+- Method: the week 13 workshop's ethics profiling (stakeholders, values fostered or undermined, intensity 1-3 times likelihood 1-3, then a criteria suite from the four IEEE CertifAIEd ontological specifications: accountability, algorithmic bias, privacy, transparency). The score is my ranking; I did not use an IEEE risk-class table.
+- Evidence: a scan of the committed artifacts on 2026-12-11 (commit 91fc59e), no model called: `artifacts/traces.jsonl` (705 traces), `artifacts/approvals.jsonl` (61 rows), `artifacts/guard_events.jsonl` (92 events), `artifacts/goldset.json` (58 cases).
+- Primary stakeholder: the resident who writes to the help desk. Others: the commune staff member at the approval gate, suppliers whose invoices are read, the commune as operator.
+
+## The profile
+
+| value (suite) | where this system touches it | intensity | likelihood | score |
+|---|---|---|---|---|
+| privacy | every trace stores the resident's message verbatim, and `forget` does not reach traces (week 6) | 2 | 3 | **6** |
+| accountability | money moves through `submit_case` and `post_invoice`; a human gate decides in code, but the approver is a hard-coded string with no authentication (week 8) | 3 | 1 | 3 |
+| transparency | degraded answers say what is missing (week 8) and every route is logged (week 3); but the judge passed 3 invented answers in 12 (week 10), so a resident cannot tell a confident invention from a fact | 2 | 2 | 4 |
+| algorithmic bias | the gold set covers English, French and German only, and week 11 does not defend other languages | 2 | 2 | 4 |
+
+Measured for the privacy row: **705 of 705** traces (all 223 app traces included) store the full input text; **61 of 61** approval rows store the extractor's quote of the resident's message; **0 of 92** guard events store input text (rule name only, as week 11 decided). A pattern scan of the traces found no e-mail address, no IBAN and no personal phone number; the only number matches are the commune's public line (4796-2222) and reference numbers. That is because every input so far is a synthetic gold-set case, not because the system protects anything. With real residents, messages about civil status, addresses and fees (`corpus/07_etat_civil.md`, `08_taxes_communales.md`) would sit in plain text with no retention limit.
+
+Measured for the bias row: of 58 gold cases, 27 are tagged English, 10 French, 7 German and 14 carry no language tag. None is in Luxembourgish or Portuguese, which a Luxembourg commune would receive, so I have **no evidence** about how the router, the extractor or the guards treat those residents. That is an absence, not a finding of bias.
+
+## The decision
+
+Privacy is the suite I apply first, because it is the only row where the harm happens on every run rather than when something goes wrong.
+
+**Decided:** before the system takes a real resident's message, live traffic is traced with a hash of the input plus the route and the outcome, and the raw text is kept only for gold-set cases (which are synthetic and which the week 10 harness needs). The approval payload keeps the quote, because the person deciding has to see what the resident asked, but the approval log stops copying it. Traces get the same 365-day window as memory, enforced by deletion and not only at read time.
+
+**Not built yet.** Today all traffic is gold-set traffic, so the change would alter no number in this report, and I chose to record it rather than build it on the last day. It is the first item for any real deployment.
+
+**What it costs:** the week 10 judge and any later debugging cannot read a live resident's message. A failure in live traffic would have to be reproduced as a new gold case before it can be judged, which is slower but is also how the gold set is supposed to grow.
+
+## What I rejected
+
+- **A PII-detecting guard on the input.** Week 11 showed pattern guards miss paraphrase and other languages, and a guard decides what the model sees, not what the trace stores. The harm here is storage, so the fix belongs where the trace is written.
+- **Accountability first.** It has the highest intensity (money), but the gate already sits in code, and the model-route bypass (F-02, F-05) is an accepted residual because the code route ignores page text (week 9). Authenticating the approver is the next item, not the first.
+- **Claiming the system is fair across languages.** Week 2 showed equal error counts per language on 10 cases; that is too few to claim anything, and Luxembourgish and Portuguese were never tested.
+
+## What this section cannot tell me
+
+The intensity and likelihood numbers are my own judgment, not measurements. The privacy scan shows only what the committed artifacts store, not what Ollama, the MCP server or the terminal log keep.
+
+# AI-use declaration
+
+| assistant | used for |
+|---|---|
+| Claude Code (Anthropic; Claude Opus and Sonnet models) | Writing most of the code in `app/`, `labs/` and `tests/`; drafting the text of this file from our results and decisions; running the lab scripts and measurements on our machine; read-only audit reviews of each block of weeks, whose findings were then fixed (e.g. the week 11 payload-fitted patterns, week 10 gate definitions) |
+
+What stayed with us: the decisions recorded here (what to ship, what to reject, which trade-off to accept) were ours to direct and to accept or overrule, and we are responsible for every line. Claude wrote most of the words and code; the judgment is ours, and we can explain and defend it at the showcase.
+
+Every number in this file comes from a run whose output is saved under `artifacts/` (or is stated as console output only, or labelled as an estimate). None is model-generated text presented as a measurement. Where text in a section was drafted by an assistant and kept, we have read it and adopted it as our own position.
+
+The individual reports were written by each member without an assistant.
