@@ -1867,10 +1867,10 @@ The intensity and likelihood numbers are my own judgment, not measurements. The 
 
 | assistant | used for |
 |---|---|
-| Claude Code (Anthropic; Claude Opus and Sonnet models) | Writing most of the code in `app/`, `labs/` and `tests/`; drafting the text of this file from our results and decisions; running the lab scripts and measurements on our machine; read-only audit reviews of each block of weeks, whose findings were then fixed (e.g. the week 11 payload-fitted patterns, week 10 gate definitions) |
+| Claude Code (Anthropic; Claude Opus and Sonnet models) | Explaining terms and concepts from the course and giving information about specific techniques; drafting code in `app/`, `labs/` and `tests/` and the first wording of this file, which we then supervised, ran and edited; running the lab scripts and measurements on our machine; read-only audit reviews of each block of weeks, whose findings were then fixed (e.g. the week 11 payload-fitted patterns, week 10 gate definitions) |
 
-What stayed with us: the decisions recorded here (what to ship, what to reject, which trade-off to accept) were ours to direct and to accept or overrule, and we are responsible for every line. Claude wrote most of the words and code; the judgment is ours, and we can explain and defend it at the showcase.
+Claude drafted much of the code and wording, and every commit in this repository carries a Claude co-author trailer. We supervised it throughout: we ran the experiments, reviewed and edited the drafts, and made the decisions recorded here (what to ship, what to reject, which trade-off to accept). We are responsible for every line and can explain and defend it at the showcase.
 
-Every number in this file comes from a run whose output is saved under `artifacts/` (or is stated as console output only, or labelled as an estimate). None is model-generated text presented as a measurement. Where text in a section was drafted by an assistant and kept, we have read it and adopted it as our own position.
+Every number in this file comes from a run whose output is saved under `artifacts/`, or from the course recording, or is stated as console output only, or is labelled as an estimate. No result was written by an assistant without a run behind it or our approval. Where text in a section was drafted by an assistant and kept, we have read it and adopted it as our own position.
 
-The individual reports were written by each member without an assistant.
+The individual reports were written by each member. They use Claude in the same way, as described in the "Who did what" section of each report.
