@@ -216,3 +216,15 @@ def test_the_trace_names_the_model_a_built_stage_actually_uses(repo,
     monkeypatch.setattr(router, "classify", classify)
     t = handle("anything")
     assert t.conditions.model == "qwen2.5:7b"
+
+
+def test_cost_lines_show_latency_tokens_and_cost():
+    """The demo trace REQ-10 (2026-12-10): 6.52 s, 748 in / 128 out."""
+    from app.run import cost_lines
+    from project.trace import read_traces
+
+    trace = next(t for t in read_traces() if t.trace_id == "07a57b9428c9")
+    total, cost = cost_lines(trace)
+    assert "6.52 s" in total and "748 in / 128 out" in total
+    assert cost.startswith("cost     0 EUR (run locally)")
+    assert "0.25 EUR per thousand requests" in cost

@@ -28,6 +28,7 @@ from pathlib import Path
 
 from project.contracts import GoldSet
 from project.fixtures import load_or_reference
+from project.prices import CURRENCY, PRICE_DATE, estimate_traces
 from project.trace import read_traces
 
 from . import pipeline
@@ -122,8 +123,12 @@ def main(argv: list[str] | None = None) -> int:
         ok = "ok " if step.ok else "ERR"
         hits = (f"   hits {step.detail['hits']}"
                 if "hits" in step.detail else "")
+        tokens = (f"   {step.input_tokens or 0:>5} in {step.output_tokens or 0:>4} out"
+                  if step.input_tokens or step.output_tokens else "")
         print(f"  {step.index:>2} {ok} {tag} {step.kind:<9} {step.name:<28}"
-              f"{step.latency_ms:>8.1f} ms{hits}")
+              f"{step.latency_ms:>8.1f} ms{tokens}{hits}")
+    print()
+    print("\n".join(cost_lines(trace)))
     print(f"\n{trace.output}\n")
     print(f"outcome  {trace.outcome}")
     print(f"case     {trace.case_id}   week {trace.week}   "
@@ -136,6 +141,23 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"trace    {trace.trace_id}, appended to artifacts/traces.jsonl")
     return 1 if trace.outcome == "error" else 0
+
+
+def cost_lines(trace, tier: str = "small") -> list[str]:
+    """Latency, tokens and cost of one request, for the screen.
+
+    Run locally the money is zero; the hosted figure is an estimate against
+    the price list in project/prices.py, never a measurement.
+    """
+    est = estimate_traces([trace], tier)
+    total_ms = sum(s.latency_ms for s in trace.steps)
+    return [
+        f"total    {total_ms / 1000:.2f} s end to end   "
+        f"tokens {est.input_tokens:,} in / {est.output_tokens:,} out",
+        f"cost     0 {CURRENCY} (run locally); hosted estimate "
+        f"{est.per_thousand:.2f} {CURRENCY} per thousand requests "
+        f"({est.tier} tier, price list {PRICE_DATE})",
+    ]
 
 
 if __name__ == "__main__":
