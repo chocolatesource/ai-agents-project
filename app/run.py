@@ -28,7 +28,7 @@ from pathlib import Path
 
 from project.contracts import GoldSet
 from project.fixtures import load_or_reference
-from project.prices import CURRENCY, PRICE_DATE, estimate_traces
+from project.prices import CURRENCY, PRICE_DATE, estimate
 from project.trace import read_traces
 
 from . import pipeline
@@ -143,20 +143,32 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if trace.outcome == "error" else 0
 
 
-def cost_lines(trace, tier: str = "small") -> list[str]:
+def step_tier(step) -> str:
+    """The price tier of a model step: the agent loop runs on LARGE
+    (qwen2.5:7b), every other model step on SMALL (qwen3:4b-instruct)."""
+    return "large" if step.name.startswith("agent.") else "small"
+
+
+def cost_lines(trace) -> list[str]:
     """Latency, tokens and cost of one request, for the screen.
 
     Run locally the money is zero; the hosted figure is an estimate against
-    the price list in project/prices.py, never a measurement.
+    the price list in project/prices.py, never a measurement. Each model
+    step is priced at its own model's tier.
     """
-    est = estimate_traces([trace], tier)
+    tin = sum(s.input_tokens or 0 for s in trace.steps)
+    tout = sum(s.output_tokens or 0 for s in trace.steps)
+    per_request = sum(
+        estimate(s.input_tokens or 0, s.output_tokens or 0, step_tier(s)).total
+        for s in trace.steps if s.input_tokens or s.output_tokens)
     total_ms = sum(s.latency_ms for s in trace.steps)
     return [
         f"total    {total_ms / 1000:.2f} s end to end   "
-        f"tokens {est.input_tokens:,} in / {est.output_tokens:,} out",
+        f"tokens {tin:,} in / {tout:,} out",
         f"cost     0 {CURRENCY} (run locally); hosted estimate "
-        f"{est.per_thousand:.2f} {CURRENCY} per thousand requests "
-        f"({est.tier} tier, price list {PRICE_DATE})",
+        f"{per_request:.4f} {CURRENCY} per request, "
+        f"{per_request * 1000:.2f} {CURRENCY} per thousand requests "
+        f"(price list {PRICE_DATE})",
     ]
 
 

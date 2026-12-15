@@ -227,4 +227,21 @@ def test_cost_lines_show_latency_tokens_and_cost():
     total, cost = cost_lines(trace)
     assert "6.52 s" in total and "748 in / 128 out" in total
     assert cost.startswith("cost     0 EUR (run locally)")
-    assert "0.25 EUR per thousand requests" in cost
+    assert "0.0003 EUR per request, 0.25 EUR per thousand requests" in cost
+
+
+def test_cost_lines_price_the_agent_at_the_large_tier():
+    """Live run of 2026-12-14 (screenshot, backup slide 9): router 317 in /
+    42 out on SMALL, agent 1,829 in / 0 out on LARGE, about 0.0220 EUR."""
+    from types import SimpleNamespace as S
+
+    from app.run import cost_lines
+
+    trace = S(steps=[
+        S(name="memory.search", latency_ms=0.5, input_tokens=None, output_tokens=None),
+        S(name="router.classify", latency_ms=5648.2, input_tokens=317, output_tokens=42),
+        S(name="agent.run_task", latency_ms=5325.9, input_tokens=1829, output_tokens=0),
+    ])
+    total, cost = cost_lines(trace)
+    assert "10.97 s" in total and "2,146 in / 42 out" in total
+    assert "0.0220 EUR per request" in cost
